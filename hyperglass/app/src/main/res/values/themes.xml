@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Тема: полноэкранная, тёмная, прозрачные системные панели -->
+    <style name="Theme.HyperGlass" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/hg_black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorPrimary">#3B82F6</item>
+        <item name="android:colorAccent">#3B82F6</item>
+    </style>
+</resources>

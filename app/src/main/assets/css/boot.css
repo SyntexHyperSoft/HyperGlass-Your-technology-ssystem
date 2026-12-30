@@ -1,0 +1,639 @@
+:root {
+  --accent: #2563EB;
+  --accent-2: #00B4FF;
+  --accent-glow: rgba(37, 99, 235, 0.52);
+  --neon-edge: rgba(56, 189, 248, 0.5);
+  --font: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, Arial, sans-serif;
+  --font-scale: 1;
+  --inset-top: 0px;
+  --inset-bottom: 0px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #02050B;
+  font-family: var(--font);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+
+.phase {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s cubic-bezier(.22, .85, .3, 1);
+  will-change: opacity;
+  overflow: hidden;
+}
+
+.phase.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.phase-dark {
+  background: #02050B;
+  color: #F4F8FF;
+}
+
+.theme-adaptive {
+  background: #02050B;
+  color: #F4F8FF;
+  transition: opacity 0.6s cubic-bezier(.22, .85, .3, 1), background 0.45s ease, color 0.45s ease;
+}
+
+[data-theme="light"] .theme-adaptive {
+  background: #F4F7FE;
+  color: #07122B;
+}
+
+body.lowperf .phase { transition-duration: 0.2s; }
+
+/* ===================== Phase 1: 3D Boot ===================== */
+#phase-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #0A1B3D 0%, #030713 52%, #010308 100%);
+  perspective: 1100px;
+}
+
+#logoBgCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.boot-aurora {
+  position: absolute;
+  width: 140vmax;
+  height: 60vmax;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(0, 180, 255, 0.16), transparent 58%),
+    radial-gradient(ellipse at 70% 50%, rgba(37, 99, 235, 0.22), transparent 60%);
+  filter: blur(42px);
+  animation: auroraShift 8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes auroraShift {
+  0% { transform: translate(-52%, -52%) scale(1) rotate(-4deg); opacity: 0.7; }
+  100% { transform: translate(-48%, -48%) scale(1.12) rotate(4deg); opacity: 1; }
+}
+
+.boot-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+}
+
+.emblem-3d {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  animation: emblemEnter 1.55s cubic-bezier(.16, 1, .3, 1) both;
+  transition: transform 0.2s ease-out;
+}
+
+@keyframes emblemEnter {
+  0% {
+    opacity: 0;
+    transform: translateZ(-260px) scale(0.45) rotateY(-28deg) rotateX(18deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translateZ(35px) scale(1.06) rotateY(8deg) rotateX(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateZ(0) scale(1) rotateY(0) rotateX(0);
+  }
+}
+
+.emblem-aura {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 180, 255, 0.48) 0%, rgba(29, 78, 216, 0.24) 44%, transparent 72%);
+  filter: blur(18px);
+  animation: auraPulse 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes auraPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.72; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+.emblem-halo {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1.5px solid transparent;
+}
+
+.emblem-halo.h1 {
+  inset: -12px;
+  border-top-color: rgba(125, 211, 252, 0.85);
+  border-right-color: rgba(37, 99, 235, 0.35);
+  border-bottom-color: rgba(0, 180, 255, 0.65);
+  box-shadow: 0 0 24px rgba(0, 180, 255, 0.35);
+  animation: haloSpin3d 6s linear infinite;
+}
+
+.emblem-halo.h2 {
+  inset: -26px;
+  border-left-color: rgba(96, 165, 250, 0.6);
+  border-bottom-color: rgba(186, 230, 253, 0.35);
+  animation: haloSpin3dRev 9s linear infinite;
+}
+
+@keyframes haloSpin3d {
+  0% { transform: rotateX(68deg) rotateY(14deg) rotateZ(0deg); }
+  100% { transform: rotateX(68deg) rotateY(14deg) rotateZ(360deg); }
+}
+
+@keyframes haloSpin3dRev {
+  0% { transform: rotateX(64deg) rotateY(-22deg) rotateZ(360deg); }
+  100% { transform: rotateX(64deg) rotateY(-22deg) rotateZ(0deg); }
+}
+
+.emblem-core {
+  position: relative;
+  width: 172px;
+  height: 172px;
+  border-radius: 40px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.85),
+    0 0 42px rgba(0, 148, 255, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28);
+  background: #02050B;
+}
+
+.emblem-img {
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.08) saturate(1.18);
+  animation: emblemFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes emblemFloat {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.035) translateY(-3px); }
+}
+
+.emblem-glint {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(
+    118deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.08) 44%,
+    rgba(224, 242, 254, 0.52) 50%,
+    rgba(56, 189, 248, 0.25) 54%,
+    transparent 64%
+  );
+  mix-blend-mode: screen;
+  transform: translateX(-120%);
+  animation: glintSweep 2.9s cubic-bezier(.4, 0, .2, 1) 0.55s infinite;
+  pointer-events: none;
+}
+
+@keyframes glintSweep {
+  0% { transform: translateX(-120%); }
+  55%, 100% { transform: translateX(120%); }
+}
+
+/* 3D Extruded Wordmark */
+.wordmark-3d-wrap {
+  position: relative;
+  margin-top: 34px;
+  text-align: center;
+  transform-style: preserve-3d;
+  animation: wordmarkIn 1.2s cubic-bezier(.16, 1, .3, 1) 0.45s both;
+}
+
+@keyframes wordmarkIn {
+  from { opacity: 0; transform: translateY(24px) rotateX(34deg) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+}
+
+.wordmark-3d {
+  position: relative;
+  font-size: clamp(29px, 8.6vw, 44px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 34%, #60A5FA 72%, #1D4ED8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(0, 148, 255, 0.55));
+}
+
+.wordmark-3d::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #0D2D7A;
+  text-shadow:
+    0 1px 0 #1E40AF,
+    0 2px 0 #1A3A9A,
+    0 3px 0 #153080,
+    0 4px 0 #112668,
+    0 5px 0 #0D1E52,
+    0 6px 0 #09153D,
+    0 10px 18px rgba(0, 0, 0, 0.78),
+    0 0 32px rgba(0, 180, 255, 0.48);
+}
+
+.wordmark-3d::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.92) 49%, rgba(186, 230, 253, 0.65) 53%, transparent 66%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textSheen 3.2s ease-in-out 0.9s infinite;
+  pointer-events: none;
+}
+
+@keyframes textSheen {
+  0% { background-position: 160% 0; }
+  60%, 100% { background-position: -120% 0; }
+}
+
+.wordmark-reflect {
+  font-size: clamp(29px, 8.6vw, 44px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 0.9;
+  transform: scaleY(-0.48) translateY(6px);
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.34), transparent 72%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: blur(1.2px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.boot-loader {
+  margin-top: 28px;
+  width: 148px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(148, 197, 255, 0.14);
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.boot-loader i {
+  display: block;
+  width: 48%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #00B4FF, #FFFFFF, #2563EB, transparent);
+  box-shadow: 0 0 16px rgba(0, 180, 255, 0.9);
+  animation: bootSlide 1.35s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+
+@keyframes bootSlide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(240%); }
+}
+
+.powered {
+  position: absolute;
+  bottom: calc(28px + var(--inset-bottom));
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 4.5px;
+  color: rgba(147, 197, 253, 0.52);
+  animation: poweredIn 1.3s ease 0.9s both;
+  z-index: 2;
+}
+
+.powered b {
+  color: #DCEBFF;
+  font-weight: 700;
+  text-shadow: 0 0 16px rgba(59, 130, 246, 0.6);
+}
+
+@keyframes poweredIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ===================== Phase 2: 3D Particles ===================== */
+#phase-particles {
+  background: radial-gradient(circle at 50% 45%, #071636 0%, #02050D 62%, #010207 100%);
+}
+
+#particleCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.particle-footer {
+  position: absolute;
+  bottom: calc(10% + var(--inset-bottom));
+  left: 16px;
+  right: 16px;
+  text-align: center;
+  pointer-events: none;
+}
+
+#particleTagline {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #60A5FA, #FFFFFF, #00B4FF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+  transition: opacity 0.95s ease, transform 0.95s cubic-bezier(.16, 1, .3, 1);
+  filter: drop-shadow(0 0 16px rgba(0, 180, 255, 0.5));
+}
+
+#particleTagline.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===================== HarmonyOS Volumetric Blue Orbs ===================== */
+.harmony-orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 0%, #0A2256 0%, #03091B 52%, #02050B 100%);
+  transition: background 0.5s ease;
+}
+
+[data-theme="light"] .harmony-orbs {
+  background: radial-gradient(circle at 50% 0%, #FFFFFF 0%, #EEF4FF 48%, #DCE8FF 100%);
+}
+
+.h-orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  animation: harmonyOrbDrift 14s ease-in-out infinite alternate;
+}
+
+.h-orb.o1 {
+  width: 54vmax;
+  height: 54vmax;
+  left: -18vmax;
+  top: -16vmax;
+  background: radial-gradient(circle at 38% 36%, rgba(56, 189, 248, 0.72), rgba(37, 99, 235, 0.44) 44%, rgba(29, 78, 216, 0.1) 68%, transparent 74%);
+  animation-duration: 15s;
+}
+
+.h-orb.o2 {
+  width: 44vmax;
+  height: 44vmax;
+  right: -14vmax;
+  top: 6vmax;
+  background: radial-gradient(circle at 42% 38%, rgba(29, 78, 216, 0.75), rgba(30, 58, 138, 0.46) 46%, rgba(15, 23, 42, 0.08) 70%, transparent 76%);
+  animation-duration: 12s;
+  animation-delay: -4s;
+}
+
+.h-orb.o3 {
+  width: 42vmax;
+  height: 42vmax;
+  left: 6vmax;
+  bottom: -14vmax;
+  background: radial-gradient(circle at 35% 40%, rgba(0, 180, 255, 0.62), rgba(37, 99, 235, 0.34) 48%, transparent 74%);
+  animation-duration: 17s;
+  animation-delay: -7s;
+}
+
+.h-orb.o4 {
+  width: 28vmax;
+  height: 28vmax;
+  right: 8vmax;
+  bottom: 10vmax;
+  background: radial-gradient(circle at 40% 35%, rgba(96, 165, 250, 0.56), rgba(37, 99, 235, 0.28) 50%, transparent 74%);
+  animation-duration: 13s;
+  animation-delay: -2s;
+}
+
+.h-orb.o5 {
+  width: 20vmax;
+  height: 20vmax;
+  left: 34vw;
+  top: 22vh;
+  background: radial-gradient(circle at 40% 35%, rgba(186, 230, 253, 0.45), rgba(0, 180, 255, 0.18) 50%, transparent 76%);
+  animation-duration: 11s;
+  animation-delay: -5s;
+}
+
+[data-theme="light"] .h-orb.o1 {
+  background: radial-gradient(circle at 36% 36%, rgba(56, 189, 248, 0.78), rgba(37, 99, 235, 0.46) 44%, rgba(59, 130, 246, 0.12) 68%, transparent 75%);
+}
+
+[data-theme="light"] .h-orb.o2 {
+  background: radial-gradient(circle at 40% 36%, rgba(30, 64, 175, 0.62), rgba(29, 78, 216, 0.34) 46%, rgba(96, 165, 250, 0.08) 70%, transparent 76%);
+}
+
+[data-theme="light"] .h-orb.o3 {
+  background: radial-gradient(circle at 36% 42%, rgba(0, 180, 255, 0.66), rgba(37, 99, 235, 0.32) 48%, transparent 74%);
+}
+
+[data-theme="light"] .h-orb.o4 {
+  background: radial-gradient(circle at 40% 35%, rgba(96, 165, 250, 0.56), rgba(30, 64, 175, 0.22) 48%, transparent 74%);
+}
+
+[data-theme="light"] .h-orb.o5 {
+  background: radial-gradient(circle at 40% 35%, rgba(255, 255, 255, 0.9), rgba(147, 197, 253, 0.4) 50%, transparent 76%);
+}
+
+.h-orb-mesh {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 22%, rgba(2, 5, 11, 0.28) 100%);
+}
+
+[data-theme="light"] .h-orb-mesh {
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.35), rgba(219, 234, 254, 0.25) 100%);
+}
+
+@keyframes harmonyOrbDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, -5vh, 0) scale(1.12); }
+  100% { transform: translate3d(-5vw, 5vh, 0) scale(0.92); }
+}
+
+/* ===================== Phase 3: Welcome Card ===================== */
+.orbs-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(84vw, 356px);
+  padding: 36px 28px 30px;
+  text-align: center;
+  border-radius: 36px;
+  overflow: hidden;
+  background: rgba(8, 17, 38, 0.56);
+  border: 1px solid rgba(96, 165, 250, 0.36);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.58),
+    0 0 42px rgba(37, 99, 235, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(26px) saturate(140%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  animation: cardIn 1s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+[data-theme="light"] .orbs-card {
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  box-shadow:
+    0 26px 70px rgba(29, 78, 216, 0.2),
+    0 6px 22px rgba(15, 23, 42, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+.orbs-border-beam {
+  position: absolute;
+  inset: -1px;
+  border-radius: 36px;
+  padding: 1.5px;
+  background: conic-gradient(from 0deg, transparent 0deg, #00B4FF 55deg, #FFFFFF 80deg, #1D4ED8 120deg, transparent 175deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.7;
+  animation: spinBeam 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spinBeam {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translate(-50%, -44%) scale(0.9); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.orbs-emblem {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 18px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #02050B;
+  box-shadow:
+    0 12px 34px rgba(29, 78, 216, 0.5),
+    0 0 24px rgba(0, 180, 255, 0.42);
+}
+
+.orbs-emblem img {
+  width: 112%;
+  height: 112%;
+  margin: -6%;
+  object-fit: cover;
+  display: block;
+}
+
+.orbs-title {
+  font-size: 31px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #93C5FD 55%, #00B4FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="light"] .orbs-title {
+  background: linear-gradient(135deg, #071A4A 0%, #1D4ED8 55%, #0284C7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.orbs-ver {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  color: rgba(147, 197, 253, 0.85);
+}
+
+[data-theme="light"] .orbs-ver {
+  color: rgba(29, 78, 216, 0.78);
+}
+
+.orbs-chip {
+  margin: 26px auto 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #1D4ED8 0%, #0095FF 100%);
+  box-shadow: 0 8px 26px rgba(37, 99, 235, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  animation: chipBreath 2s ease-in-out infinite;
+}
+
+@keyframes chipBreath {
+  0%, 100% { transform: scale(1); box-shadow: 0 8px 26px rgba(37, 99, 235, 0.45); }
+  50% { transform: scale(1.035); box-shadow: 0 12px 34px rgba(0, 180, 255, 0.65); }
+}
+
+body.lowperf .h-orb,
+body.lowperf .emblem-halo,
+body.lowperf .orbs-border-beam,
+body.lowperf .boot-aurora { animation: none; }
+body.lowperf .orbs-card { backdrop-filter: none; -webkit-backdrop-filter: none; }

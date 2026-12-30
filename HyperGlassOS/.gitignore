@@ -1,0 +1,23 @@
+# IDE & Editor
+*.iml
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Gradle & Kotlin
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local config & Secrets
+local.properties
+.env
+*.jks
+*.keystore
+*.keystore.base64
+google-services.json

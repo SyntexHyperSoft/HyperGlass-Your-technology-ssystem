@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#02050B">
+<title>HyperGlass OS</title>
+<link rel="stylesheet" href="css/boot.css">
+<link rel="stylesheet" href="css/system.css">
+</head>
+<body data-phase="logo">
+
+<noscript><div style="color:#fff;padding:40px;font-family:sans-serif">Включите JavaScript для запуска HyperGlass OS.</div></noscript>
+
+<div id="phase-logo" class="phase phase-dark active">
+  <canvas id="logoBgCanvas"></canvas>
+  <div class="boot-aurora"></div>
+  <div class="boot-stage">
+    <div class="emblem-3d" id="bootEmblem">
+      <div class="emblem-halo h1"></div>
+      <div class="emblem-halo h2"></div>
+      <div class="emblem-aura"></div>
+      <div class="emblem-core">
+        <img src="img/logo_3d.jpg" alt="HyperGlass OS" class="emblem-img" draggable="false">
+        <div class="emblem-glint"></div>
+      </div>
+    </div>
+
+    <div class="wordmark-3d-wrap">
+      <div class="wordmark-3d" data-text="HyperGlass OS">HyperGlass OS</div>
+      <div class="wordmark-reflect" aria-hidden="true">HyperGlass OS</div>
+    </div>
+
+    <div class="boot-loader"><i></i></div>
+  </div>
+  <div class="powered">POWERED BY <b>SyntaxHyperSoft</b></div>
+</div>
+
+<div id="phase-particles" class="phase phase-dark">
+  <canvas id="particleCanvas"></canvas>
+  <div class="particle-footer">
+    <div id="particleTagline">IN SEARCH OF TECHNOLOGY AND SPEED</div>
+  </div>
+</div>
+
+<div id="phase-orbs" class="phase theme-adaptive">
+  <div class="harmony-orbs" id="welcomeOrbs">
+    <div class="h-orb o1"></div>
+    <div class="h-orb o2"></div>
+    <div class="h-orb o3"></div>
+    <div class="h-orb o4"></div>
+    <div class="h-orb o5"></div>
+    <div class="h-orb-mesh"></div>
+  </div>
+  <div class="orbs-card" id="orbsCard">
+    <div class="orbs-border-beam"></div>
+    <div class="orbs-emblem">
+      <img src="img/logo_3d.jpg" alt="HyperGlass OS" draggable="false">
+    </div>
+    <div class="orbs-title" data-text="HyperGlass OS">HyperGlass OS</div>
+    <div class="orbs-ver">2.0 · SAPPHIRE</div>
+    <div class="orbs-chip" data-i18n="s_tap_continue">Коснитесь, чтобы продолжить</div>
+  </div>
+</div>
+
+<div id="phase-setup" class="phase theme-adaptive">
+  <div class="harmony-orbs setup-orbs">
+    <div class="h-orb o1"></div>
+    <div class="h-orb o2"></div>
+    <div class="h-orb o3"></div>
+    <div class="h-orb o4"></div>
+    <div class="h-orb-mesh"></div>
+  </div>
+  <div id="setupRoot"></div>
+</div>
+
+<div id="phase-desktop" class="phase theme-adaptive">
+  <div id="desktopRoot"></div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/setup.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/apps.js"></script>
+<script src="js/desktop.js"></script>
+</body>
+</html>

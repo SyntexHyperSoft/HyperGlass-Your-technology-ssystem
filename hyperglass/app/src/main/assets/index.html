@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05070D">
+<title>HyperGlass OS</title>
+<link rel="stylesheet" href="css/boot.css">
+<link rel="stylesheet" href="css/system.css">
+</head>
+<body data-phase="logo">
+
+<noscript><div style="color:#fff;padding:40px;font-family:sans-serif">Включите JavaScript для запуска HyperGlass OS.</div></noscript>
+
+<!-- ============================================================ ФАЗА 1: ЛОГОТИП -->
+<div id="phase-logo" class="phase phase-dark">
+  <div class="logo-wrap" id="logoWrap">
+    <svg class="hg-logo" viewBox="0 0 240 240" aria-label="HyperGlass">
+      <defs>
+        <linearGradient id="lgTop" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#9BE7FF"/><stop offset="1" stop-color="#3AA6F5"/>
+        </linearGradient>
+        <linearGradient id="lgLeft" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2E6BE6"/><stop offset="1" stop-color="#1B47C4"/>
+        </linearGradient>
+        <linearGradient id="lgRight" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8F6BFF"/><stop offset="1" stop-color="#6D3FE0"/>
+        </linearGradient>
+        <linearGradient id="lgShine" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/>
+          <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.05"/>
+          <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M120 18 L208 69 L208 171 L120 222 L32 171 L32 69 Z"
+            fill="none" stroke="url(#lgTop)" stroke-width="7" stroke-linejoin="round" opacity="0.9"/>
+      <path d="M120 66 L172 96 L120 126 L68 96 Z" fill="url(#lgTop)"/>
+      <path d="M68 96 L120 126 L120 182 L68 152 Z" fill="url(#lgLeft)"/>
+      <path d="M120 126 L172 96 L172 152 L120 182 Z" fill="url(#lgRight)"/>
+      <path d="M120 66 L172 96 L120 126 L68 96 Z" fill="url(#lgShine)" opacity="0.4"/>
+      <circle cx="120" cy="124" r="7" fill="#FFFFFF" opacity="0.95"/>
+    </svg>
+    <div class="logo-shine"></div>
+  </div>
+  <div class="logo-dots"><i></i><i></i><i></i></div>
+  <div class="powered">POWER BY <b>SyntaxHyperSoft</b></div>
+</div>
+
+<!-- ========================================================== ФАЗА 2: ЧАСТИЦЫ -->
+<div id="phase-particles" class="phase phase-dark">
+  <canvas id="particleCanvas"></canvas>
+  <div id="particleTagline">IN SEARCH OF TECHNOLOGY AND SPEED</div>
+</div>
+
+<!-- ================================================================ ФАЗА 3: ОРБЫ -->
+<div id="phase-orbs" class="phase phase-light">
+  <div class="orbs-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+    <div class="orb orb-6"></div>
+  </div>
+  <div class="orbs-card">
+    <svg class="hg-logo-mini" viewBox="0 0 240 240">
+      <path d="M120 18 L208 69 L208 171 L120 222 L32 171 L32 69 Z"
+            fill="none" stroke="#3AA6F5" stroke-width="9" stroke-linejoin="round" opacity="0.9"/>
+      <path d="M120 66 L172 96 L120 126 L68 96 Z" fill="#5CC9F5"/>
+      <path d="M68 96 L120 126 L120 182 L68 152 Z" fill="#2563EB"/>
+      <path d="M120 126 L172 96 L172 152 L120 182 Z" fill="#8B5CF6"/>
+      <circle cx="120" cy="124" r="9" fill="#FFFFFF"/>
+    </svg>
+    <div class="orbs-title">HyperGlass OS</div>
+    <div class="orbs-ver">1.0 · Aurora</div>
+    <div class="orbs-tap" data-i18n="s_tap_continue">Коснитесь, чтобы продолжить</div>
+  </div>
+</div>
+
+<!-- ========================================================== ФАЗА 4: НАСТРОЙКА -->
+<div id="phase-setup" class="phase phase-light welcome-mode">
+  <div id="setupRoot"></div>
+</div>
+
+<!-- ========================================================== ФАЗА 5: СИСТЕМА -->
+<div id="phase-desktop" class="phase phase-dark">
+  <div id="desktopRoot"></div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/setup.js"></script>
+<script src="js/desktop.js"></script>
+</body>
+</html>

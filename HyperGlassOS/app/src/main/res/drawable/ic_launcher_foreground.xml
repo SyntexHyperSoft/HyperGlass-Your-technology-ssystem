@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Логотип HyperGlass: стеклянная призма-куб внутри гексагональной оправы -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- внешняя гексагональная оправа -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,26 L78.5,40 L78.5,68 L54,82 L29.5,68 L29.5,40 Z"
+        android:strokeColor="#38BDF8"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.5" />
+
+    <!-- верхняя грань стеклянного куба -->
+    <path
+        android:fillColor="#7DD3FC"
+        android:pathData="M54,39 L69,48 L54,57 L39,48 Z" />
+
+    <!-- левая грань -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M39,48 L54,57 L54,73 L39,64 Z" />
+
+    <!-- правая грань -->
+    <path
+        android:fillColor="#8B5CF6"
+        android:pathData="M54,57 L69,48 L69,64 L54,73 Z" />
+
+    <!-- световое ядро -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,56 m-3.2,0 a3.2,3.2 0 1 1 6.4,0 a3.2,3.2 0 1 1 -6.4,0" />
+</vector>
